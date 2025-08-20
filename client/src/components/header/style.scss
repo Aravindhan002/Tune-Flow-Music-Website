@@ -1,0 +1,165 @@
+@import "../../index.scss";
+
+.Header {
+  position: fixed;
+  z-index: 999;
+  background: rgba(var(--content-bg), 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--primary-border);
+  height: auto;
+  @include expand_page;
+  transition: all var(--transition-speed) ease;
+
+  @media screen and (max-width: 767px) {
+    @include expand_page($expanded: true);
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: row;
+    padding: 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    .logo_menu {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      max-width: 200px;
+
+      .logo {
+        position: relative;
+        background: transparent;
+        border: 8px solid var(--primary-color);
+        border-radius: 50%;
+        width: 7px;
+        height: 7px;
+        margin-right: 5px;
+        animation: logoAnimation 0.5s ease-in-out forwards;
+
+        .dot {
+          background: var(--text-primary-color);
+          height: 4px;
+          width: 4px;
+          margin-left: 9px;
+          border-radius: 50%;
+          position: absolute;
+        }
+      }
+
+      h1 {
+        margin: 0;
+        color: var(--text-primary-color);
+        font-size: 1.5rem;
+        font-weight: 700;
+        background: linear-gradient(45deg, var(--primary-color), #4CAF50);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .bar {
+        padding-top: 2px;
+        margin-right: 1rem;
+
+        button {
+          background: transparent;
+          border: none;
+          cursor: pointer;
+          padding: 0.5rem;
+          border-radius: 8px;
+          transition: all var(--transition-speed) ease;
+
+          &:hover {
+            background: var(--primary-bg);
+          }
+        }
+      }
+    }
+
+    .search {
+      display: flex;
+      flex-direction: row;
+      background: var(--primary-bg);
+      padding: 0.5rem 1rem;
+      height: 2.5rem;
+      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition-speed) ease;
+      flex: 1;
+      max-width: 600px;
+
+      &:focus-within {
+        box-shadow: var(--card-shadow);
+        transform: translateY(-1px);
+      }
+
+      svg {
+        fill: var(--text-primary-color);
+        margin: 0 0.5rem;
+        transition: all var(--transition-speed) ease;
+      }
+
+      input {
+        height: 100%;
+        width: 100%;
+        outline: none;
+        background: transparent;
+        border: none;
+        color: var(--text-primary-color);
+        font-size: 1rem;
+        padding: 0.5rem;
+
+        &::placeholder {
+          color: var(--text-secondary-color);
+        }
+
+        @media screen and (min-width: 560px) {
+          width: 20rem;
+        }
+
+        @media screen and (min-width: 768px) {
+          width: 25rem;
+        }
+      }
+    }
+  }
+}
+
+.expand {
+  @media screen and (min-width: 768px) {
+    .Header {
+      @include expand_page($expanded: true);
+    }
+  }
+
+  .Header {
+    .inner .logo_menu {
+      display: flex;
+    }
+  }
+}
+
+.spaceHeader {
+  padding-top: 6rem;
+}
+
+@keyframes logoAnimation {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.logo_menu .bar {
+  display: block;
+  @media (min-width: 768px) {
+    display: none;
+  }
+}

@@ -1,0 +1,285 @@
+@import '../../index.scss';
+
+.menu {
+    position: fixed;
+    z-index: 1000;
+    height: 100vh;
+    width: 260px;
+    background: var(--content-bg);
+    box-shadow: var(--card-shadow);
+    transition: transform var(--transition-speed) ease;
+    left: 0;
+    top: 0;
+    transform: translateX(-100%);
+
+    &.active {
+        transform: translateX(0);
+    }
+
+    @media (min-width: 768px) {
+        transform: translateX(0);
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 260px;
+        z-index: 1000;
+        box-shadow: var(--card-shadow);
+    }
+
+    .inner {
+        height: 100%;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+
+        .logo_menu {
+            padding: 1rem 0;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+
+            .logo {
+                position: relative;
+                background: transparent;
+                border: 8px solid var(--primary-color);
+                border-radius: 50%;
+                width: 7px;
+                height: 7px;
+                margin-right: 5px;
+                animation: logoAnimation 0.5s ease-in-out forwards;
+
+                .dot {
+                    background: var(--text-primary-color);
+                    height: 4px;
+                    width: 4px;
+                    margin-left: 9px;
+                    border-radius: 50%;
+                    position: absolute;
+                }
+            }
+
+            h1 {
+                margin: 0;
+                color: var(--text-primary-color);
+                font-size: 1.5rem;
+                font-weight: 700;
+                background: linear-gradient(45deg, var(--primary-color), #4CAF50);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            .bar {
+                padding-top: 5px;
+                position: absolute;
+                right: 0;
+
+                button {
+                    background: transparent;
+                    border: none;
+                    cursor: pointer;
+                    padding: 0.5rem;
+                    border-radius: 8px;
+                    transition: all var(--transition-speed) ease;
+
+                    &:hover {
+                        background: var(--primary-bg);
+                    }
+                }
+            }
+        }
+
+        .scrollable {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+
+            &::-webkit-scrollbar {
+                width: 4px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background: var(--primary-bg);
+                border-radius: 2px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: var(--primary-color);
+                border-radius: 2px;
+            }
+
+            .card {
+                background: var(--primary-bg);
+                border-radius: 12px;
+                padding: 1.5rem;
+                margin-bottom: 1.5rem;
+
+                h5 {
+                    color: var(--text-primary-color);
+                    font-size: 1.2rem;
+                    font-weight: 600;
+                    margin: 0 0 0.5rem 0;
+                }
+
+                p {
+                    color: var(--text-secondary-color);
+                    font-size: 0.9rem;
+                    margin: 0 0 1rem 0;
+                    line-height: 1.5;
+                }
+
+                .btns {
+                    display: flex;
+                    gap: 0.5rem;
+
+                    button {
+                        flex: 1;
+                        padding: 0.75rem;
+                        border-radius: 8px;
+                        font-weight: 500;
+                        transition: all var(--transition-speed) ease;
+
+                        &:first-child {
+                            background: var(--primary-color);
+                            color: white;
+
+                            &:hover {
+                                background: var(--primary-hover);
+                                transform: translateY(-2px);
+                            }
+                        }
+
+                        &:last-child {
+                            background: var(--primary-bg);
+                            color: var(--text-primary-color);
+
+                            &:hover {
+                                background: var(--content-bg);
+                                transform: translateY(-2px);
+                            }
+                        }
+                    }
+                }
+            }
+
+            .actions {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+
+                button {
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    padding: 0.75rem 1rem;
+                    border-radius: 8px;
+                    background: transparent;
+                    border: none;
+                    color: var(--text-primary-color);
+                    font-weight: 500;
+                    transition: all var(--transition-speed) ease;
+                    cursor: pointer;
+
+                    span {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: 24px;
+                        height: 24px;
+
+                        .swicth {
+                            width: 40px;
+                            height: 20px;
+                            background: var(--primary-bg);
+                            border-radius: 10px;
+                            position: relative;
+                            transition: all var(--transition-speed) ease;
+
+                            .round {
+                                position: absolute;
+                                width: 16px;
+                                height: 16px;
+                                background: var(--primary-color);
+                                border-radius: 50%;
+                                top: 2px;
+                                left: 2px;
+                                transition: all var(--transition-speed) ease;
+                            }
+                        }
+                    }
+
+                    &:hover {
+                        background: var(--primary-bg);
+                        transform: translateX(5px);
+                    }
+
+                    &.active {
+                        background: var(--primary-color);
+                        color: white;
+
+                        span {
+                            .swicth {
+                                background: rgba(255, 255, 255, 0.2);
+
+                                .round {
+                                    left: 22px;
+                                    background: white;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .rights {
+                margin-top: 2rem;
+                padding: 1rem 0;
+                text-align: center;
+                color: var(--text-secondary-color);
+                font-size: 0.8rem;
+            }
+        }
+    }
+
+    .blur {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(5px);
+        z-index: -1;
+        opacity: 0;
+        transition: all var(--transition-speed) ease;
+        pointer-events: none;
+
+        &.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+    }
+}
+
+.page {
+    transition: margin-left var(--transition-speed) ease;
+    @media (min-width: 768px) {
+        margin-left: 260px;
+    }
+}
+
+// Hide menu button in header on desktop
+.Header .logo_menu .bar {
+    display: block;
+    @media (min-width: 768px) {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .menu {
+        width: 100%;
+    }
+}
